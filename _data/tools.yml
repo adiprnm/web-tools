@@ -23,6 +23,14 @@
   note: "Catatan tersimpan otomatis di browser. Buka daftar lewat ikon daftar atau Ctrl/Cmd+K untuk mencari, mengganti judul, menyematkan, memindahkan ke sampah, serta mengekspor dan mengimpor JSON."
   privacy: Tulisan disimpan di IndexedDB perangkatmu. Tidak ada data yang dikirim ke server.
 
+- slug: markdown-to-html
+  title: Markdown ke HTML
+  description: Tulis atau tempel Markdown, lihat pratinjaunya, lalu salin HTML yang siap ditempel.
+  group: Teks
+  icon: code
+  note: Mendukung GFM, termasuk tabel, task list, coret, dan tautan otomatis. HTML mentah ditampilkan sebagai teks; tautan dengan skema berbahaya dibuang.
+  privacy: Markdown diproses di browser dengan parser lokal. Tidak ada teks yang dikirim atau disimpan.
+
 - slug: text-obfuscator
   title: Text Obfuscator
   description: Samarkan teks mulai dari paragraf tertentu. Berguna untuk cuplikan atau pratinjau.

@@ -17,6 +17,7 @@ Buka <http://localhost:4000>.
 - `_layouts/tool.html` — kerangka bersama untuk semua halaman alat.
 - `assets/css/main.css` — sistem visual bersama.
 - `assets/js/site.js` — notifikasi dan penyalinan teks bersama.
+- `assets/js/marked.umd.js` — parser Markdown lokal (marked, MIT) untuk alat Markdown ke HTML.
 - `<slug>/` — satu folder per alat.
 
 Setiap alat memakai front matter minimal:

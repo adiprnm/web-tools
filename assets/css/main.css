@@ -3634,6 +3634,283 @@ body.is-notes-open .notes-panel {
   display: none;
 }
 
+/* Markdown ke HTML
+   ----------------------------------------------------------
+   Dua panel berbagi satu tinggi supaya sumber dan hasil render tetap
+   sejajar. Pratinjau memakai gaya bacaan yang sama dengan pratinjau
+   Markdown di Zen Write. */
+
+.page-markdown {
+  --tool: 1120px;
+}
+
+.md-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.md-bar-ident {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.md-bar-back {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.md-bar-back:hover {
+  color: var(--ink);
+}
+
+.md-bar-title {
+  display: none;
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.md-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.md-workbench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Editor disembunyikan: pratinjau mengambil seluruh lebar. */
+
+.md-workbench.is-source-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.md-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+
+.md-pane-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 5px 8px 5px 12px;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.md-pane-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.md-pane-hint {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--muted);
+}
+
+.md-editor,
+.md-panel {
+  flex: 1 1 auto;
+  height: clamp(320px, 54vh, 540px);
+  min-height: 0;
+}
+
+.md-editor {
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+}
+
+.md-panel {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.md-tabs .seg {
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 0.7rem;
+}
+
+.md-tabs .seg[aria-selected="true"],
+.md-tabs .seg[aria-selected="true"]:hover {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.preview-reading.md-reading {
+  max-width: none;
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+/* Header tabel menempel di atas panel pratinjau saat isinya digulir.
+   Latar opasitas penuh menutupi baris yang lewat di belakangnya. */
+
+.md-reading thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-muted);
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+}
+
+.md-code {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: transparent;
+  border: 0;
+}
+
+.md-empty {
+  margin: 0;
+  padding: 24px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .md-workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-editor,
+  .md-panel {
+    height: clamp(250px, 42vh, 400px);
+  }
+
+  .md-bar #md-fullscreen {
+    display: none;
+  }
+}
+
+/* Layar penuh: halaman berubah jadi ruang kerja, jadi semua chrome situs
+   dan catatan disembunyikan. Bar tipis menyediakan jalan kembali, aksi,
+   dan tombol keluar. Di layar kecil mode ini tidak dipakai supaya keyboard
+   ponsel tidak menutupi editor. */
+
+@media (min-width: 761px) {
+  body.md-fullscreen {
+    overflow: hidden;
+  }
+
+  body.md-fullscreen .site-header,
+  body.md-fullscreen .site-footer,
+  body.md-fullscreen .crumbs,
+  body.md-fullscreen .tool-header,
+  body.md-fullscreen .tool-aside {
+    display: none;
+  }
+
+  body.md-fullscreen #main {
+    flex: 1 1 auto;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body.md-fullscreen .tool-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding-top: 0;
+  }
+
+  body.md-fullscreen .tool-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  body.md-fullscreen .tool-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  body.md-fullscreen .md-bar {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+    padding: 8px 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  body.md-fullscreen .md-bar-back {
+    display: inline-flex;
+  }
+
+  body.md-fullscreen .md-bar-title {
+    display: block;
+  }
+
+  body.md-fullscreen .md-workbench {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  body.md-fullscreen .md-pane {
+    min-height: 0;
+  }
+
+  body.md-fullscreen .md-editor,
+  body.md-fullscreen .md-panel {
+    height: auto;
+  }
+}
+
 /* Focused screen: a viewport-aware overlay, not the native Fullscreen API */
 
 body.is-zen #writing-room .writing-room-inner {
