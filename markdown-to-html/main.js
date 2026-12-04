@@ -4,8 +4,6 @@
   var source = document.getElementById("md-source");
   var preview = document.getElementById("md-preview");
   var previewEmpty = document.getElementById("md-preview-empty");
-  var htmlOutput = document.getElementById("md-html");
-  var htmlEmpty = document.getElementById("md-html-empty");
   var clearButton = document.getElementById("md-clear");
   var workbench = document.getElementById("md-workbench");
   var sourcePane = document.getElementById("md-pane-source");
@@ -15,11 +13,6 @@
   var fullscreenIcon = document.getElementById("md-fullscreen-icon");
   var wideScreen = window.matchMedia ? window.matchMedia("(min-width: 761px)") : null;
   var fullscreenOptOut = false;
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var panels = {
-    "md-tab-preview": document.getElementById("md-panel-preview"),
-    "md-tab-html": document.getElementById("md-panel-html")
-  };
   var renderTimer = null;
 
   /* HTML mentah ditampilkan sebagai teks. Semua tag buatan parser tetap
@@ -109,7 +102,6 @@
 
   function showEmpty(isEmpty) {
     previewEmpty.hidden = !isEmpty;
-    htmlEmpty.hidden = !isEmpty;
   }
 
   function render() {
@@ -120,7 +112,6 @@
 
     if (!text.trim()) {
       preview.textContent = "";
-      htmlOutput.textContent = "";
       showEmpty(true);
       return;
     }
@@ -137,11 +128,8 @@
     holder.innerHTML = rendered;
     sanitize(holder);
 
-    var html = holder.innerHTML;
-
-    preview.innerHTML = html;
+    preview.innerHTML = holder.innerHTML;
     openExternalLinks(preview);
-    htmlOutput.textContent = html;
     showEmpty(false);
   }
 
@@ -149,43 +137,6 @@
     window.clearTimeout(renderTimer);
     renderTimer = window.setTimeout(render, 120);
   }
-
-  function selectTab(tab) {
-    tabs.forEach(function (item) {
-      var selected = item === tab;
-
-      item.setAttribute("aria-selected", String(selected));
-      item.tabIndex = selected ? 0 : -1;
-
-      var panel = panels[item.id];
-      if (panel) panel.hidden = !selected;
-    });
-  }
-
-  tabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () {
-      selectTab(tab);
-    });
-
-    tab.addEventListener("keydown", function (event) {
-      var next = null;
-
-      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-        next = tabs[(index + 1) % tabs.length];
-      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-        next = tabs[(index - 1 + tabs.length) % tabs.length];
-      } else if (event.key === "Home") {
-        next = tabs[0];
-      } else if (event.key === "End") {
-        next = tabs[tabs.length - 1];
-      }
-
-      if (!next) return;
-      event.preventDefault();
-      selectTab(next);
-      next.focus();
-    });
-  });
 
   function setSourceVisible(visible) {
     sourcePane.hidden = !visible;

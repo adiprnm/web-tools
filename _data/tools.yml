@@ -25,7 +25,7 @@
 
 - slug: markdown-to-html
   title: Markdown ke HTML
-  description: Tulis atau tempel Markdown, lihat pratinjaunya, lalu salin HTML yang siap ditempel.
+  description: Tulis atau tempel Markdown, lalu lihat hasilnya sebagai HTML.
   group: Teks
   icon: code
   note: Mendukung GFM, termasuk tabel, task list, coret, dan tautan otomatis. HTML mentah ditampilkan sebagai teks; tautan dengan skema berbahaya dibuang.

@@ -2,7 +2,7 @@
 layout: tool
 tool: markdown-to-html
 title: Markdown ke HTML
-description: Tulis atau tempel Markdown, lihat pratinjaunya, lalu salin HTML yang siap ditempel.
+description: Tulis atau tempel Markdown, lalu lihat hasilnya sebagai HTML.
 body_class: page-markdown
 ---
 <div class="md-bar">
@@ -14,10 +14,6 @@ body_class: page-markdown
     <span class="md-bar-title">Markdown ke HTML</span>
   </div>
   <div class="md-bar-actions">
-    <button class="btn btn--primary" type="button" data-copy="#md-html">
-      <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
-      <span class="btn-label">Salin HTML</span>
-    </button>
     <button class="btn btn--quiet" type="button" id="md-clear">Bersihkan</button>
     <button class="btn btn--quiet" type="button" id="md-toggle-source" aria-pressed="true" aria-controls="md-pane-source" title="Sembunyikan editor Markdown">
       <svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg>
@@ -41,21 +37,13 @@ body_class: page-markdown
 
   <div class="md-pane">
     <div class="md-pane-head">
-      <span class="md-pane-title" id="md-output-label">Hasil</span>
-      <div class="segmented md-tabs" role="tablist" aria-labelledby="md-output-label">
-        <button class="seg" type="button" role="tab" id="md-tab-preview" aria-controls="md-panel-preview" aria-selected="true">Pratinjau</button>
-        <button class="seg" type="button" role="tab" id="md-tab-html" aria-controls="md-panel-html" aria-selected="false" tabindex="-1">HTML</button>
-      </div>
+      <span class="md-pane-title">Pratinjau</span>
+      <span class="md-pane-hint">HTML</span>
     </div>
 
-    <div class="md-panel" id="md-panel-preview" role="tabpanel" aria-labelledby="md-tab-preview">
+    <div class="md-panel" id="md-panel-preview">
       <div class="preview-reading md-reading" id="md-preview"></div>
       <p class="md-empty" id="md-preview-empty">Pratinjau muncul di sini saat kamu mulai menulis.</p>
-    </div>
-
-    <div class="md-panel" id="md-panel-html" role="tabpanel" aria-labelledby="md-tab-html" hidden>
-      <pre class="md-code" id="md-html"></pre>
-      <p class="md-empty" id="md-html-empty">HTML hasil render muncul di sini.</p>
     </div>
   </div>
 </div>
