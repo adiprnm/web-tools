@@ -3691,6 +3691,23 @@ body.is-notes-open .notes-panel {
   margin-left: auto;
 }
 
+/* Tombol Editor menyala saat editornya terbuka, supaya keadaan panel bisa
+   dibaca tanpa mencoba mengkliknya. Tombol layar penuh tidak ikut diwarnai
+   karena ia juga memakai aria-pressed untuk keadaannya sendiri. */
+
+#md-toggle-source[aria-pressed="true"],
+#md-toggle-source[aria-pressed="true"]:hover {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+  text-decoration: none;
+}
+
+#md-toggle-source:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .md-workbench {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
